@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id" class="h-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cek Hasil</title>
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Element SDK -->
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="stylesheet" href="css/hasil_kuisioner.css" />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+    </style>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.17"
+      type="text/javascript"
+    ></script>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <div class="main-card">
+        <!-- Back Button -->
+<div class="mb-4">
+  <a href="index.html" 
+     class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100 transition">
+    ← Kembali ke Beranda
+  </a>
+</div>
+        <!-- Header -->
+        <div class="text-center">
+          <h1 id="mainTitle" class="card-title">Cek Hasil</h1>
+          <p id="subtitle" class="card-subtitle">
+            Masukkan data untuk melihat hasil
+          </p>
+        </div>
+        <!-- Form -->
+        <form id="checkForm">
+          <div class="mb-3">
+            <label for="namaLengkap" class="form-label">Nama Lengkap</label>
+            <input
+              type="text"
+              class="form-control"
+              id="namaLengkap"
+              placeholder="Masukkan nama lengkap Anda"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="nomorTelepon" class="form-label">Nomor Telepon</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="nomorTelepon"
+              placeholder="Contoh: 08123456789"
+              required
+            />
+          </div>
+          <button type="submit" id="submitBtn" class="btn btn-primary-custom">
+            Cek Hasil
+          </button>
+        </form>
+        <!-- Result Section -->
+        <div id="resultSection" class="result-section">
+          <div class="result-card">
+            <div class="result-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewbox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              Hasil Kuesioner
+            </div>
+            <div class="result-item">
+              <span class="result-label">Nama Lengkap</span>
+              <span class="result-value" id="resultNama">-</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Tanggal Lahir</span>
+              <span class="result-value" id="resultTanggalLahir">-</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Skor</span>
+              <span class="result-value">
+                <span class="score-badge"></span>
+              </span>
+            </div>
+            <div class="result-notes">
+              <span class="result-label">Notes</span>
+              <span class="result-value">
+                Anda memiliki risiko postpartum blues, disarankan konsultasi
+                dengan tenaga kesehatan.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        main_title: 'Cek Hasil Kuesioner',
+        subtitle: 'Masukkan data untuk melihat hasil',
+        button_text: 'Cek Hasil',
+        primary_color: '#5B9BD5',
+        background_color: '#EAF3FA',
+        text_color: '#2D3748',
+        card_color: '#FFFFFF',
+        font_family: 'Poppins',
+      };
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update text content
+            document.getElementById('mainTitle').textContent =
+              config.main_title || defaultConfig.main_title;
+            document.getElementById('subtitle').textContent =
+              config.subtitle || defaultConfig.subtitle;
+            document.getElementById('submitBtn').textContent =
+              config.button_text || defaultConfig.button_text;
+
+            // Update colors
+            const primaryColor =
+              config.primary_color || defaultConfig.primary_color;
+            const bgColor =
+              config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const cardColor = config.card_color || defaultConfig.card_color;
+            const fontFamily = config.font_family || defaultConfig.font_family;
+
+            document.documentElement.style.setProperty(
+              '--soft-blue',
+              primaryColor
+            );
+            document.documentElement.style.setProperty('--bg-primary', bgColor);
+            document.documentElement.style.setProperty(
+              '--text-primary',
+              textColor
+            );
+
+            document.body.style.background = `linear-gradient(135deg, ${bgColor} 0%, #F5F7FA 100%)`;
+            document.querySelector('.main-card').style.background = cardColor;
+            document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+
+            // Update button color
+            const btn = document.getElementById('submitBtn');
+            btn.style.background = primaryColor;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () =>
+                  config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                },
+              },
+              {
+                get: () => config.card_color || defaultConfig.card_color,
+                set: (value) => {
+                  config.card_color = value;
+                  window.elementSdk.setConfig({ card_color: value });
+                },
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                },
+              },
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              },
+            },
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ['main_title', config.main_title || defaultConfig.main_title],
+              ['subtitle', config.subtitle || defaultConfig.subtitle],
+              ['button_text', config.button_text || defaultConfig.button_text],
+            ]),
+        });
+      }
+
+      // Form submission handler
+      const API_URL =
+        'https://script.google.com/macros/s/AKfycbymv1Iy6HVXwXaEZEi0_NZfBapA4V9ZUTguCrxTpUSDcvFNsLoj9beu3FwXG-TYEgyj6w/exec';
+
+      document
+        .getElementById('checkForm')
+        .addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const nama = document.getElementById('namaLengkap').value.trim();
+          const telepon = document.getElementById('nomorTelepon').value.trim();
+          const submitBtn = document.getElementById('submitBtn');
+
+          submitBtn.disabled = true;
+
+          fetch(API_URL, {
+            method: 'POST',
+            body: new URLSearchParams({
+              action: 'cek_hasil',
+              nama: nama,
+              telepon: telepon,
+            }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.status === true) {
+                document.getElementById('resultNama').textContent = data.nama;
+                document.getElementById('resultTanggalLahir').textContent =
+                  data.tanggal_lahir;
+                document.querySelector('.score-badge').textContent = data.skor;
+                document.querySelector(
+                  '.result-notes .result-value'
+                ).textContent = data.notes;
+
+                document.getElementById('resultSection').classList.add('show');
+              } else {
+                alert(data.message || 'Data tidak ditemukan');
+              }
+            })
+            .catch(() => {
+              alert('Gagal terhubung ke server');
+              submitBtn.disabled = false;
+            });
+        });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement('script');
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9d4590fde507e794',t:'MTc3MjE3MzEyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName('head')[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement('iframe');
+          a.height = 1;
+          a.width = 1;
+          a.style.position = 'absolute';
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = 'none';
+          a.style.visibility = 'hidden';
+          document.body.appendChild(a);
+          if ('loading' !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener('DOMContentLoaded', c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              'loading' !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

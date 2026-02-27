@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screening Postpartum Blues</title><!-- Google Fonts - Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><!-- Element SDK -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-wrapper">
+   <div class="content-container">
+    <div class="landing-header">
+     <h1 id="mainTitle" class="landing-title">Screening Postpartum Blues</h1>
+     <p id="subtitle" class="landing-subtitle">Silakan pilih menu di bawah untuk melanjutkan</p>
+    </div>
+    <div class="cards-container"><!-- Card 1: Form Kuesioner -->
+     <div class="feature-card">
+      <div class="card-icon">
+       📋
+      </div>
+      <h2 id="card1Title" class="card-title">Form Kuisioner</h2>
+      <p id="card1Desc" class="card-description">Isi kuesioner untuk mengetahui tingkat risiko Anda.</p><button id="card1Btn" class="card-button btn-primary-card" onclick="navigateToForm()">Isi Sekarang</button>
+     </div><!-- Card 2: Hasil Kuesioner -->
+     <div class="feature-card">
+      <div class="card-icon">
+       ✓
+      </div>
+      <h2 id="card2Title" class="card-title">Hasil Kuisioner</h2>
+      <p id="card2Desc" class="card-description">Cek hasil kuesioner yang telah Anda isi.</p><button id="card2Btn" class="card-button btn-secondary-card" onclick="navigateToResult()">Lihat Hasil</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <footer class="footer">
+   <p id="footerText">© 2026 Screening Postpartum | Sistem Deteksi Dini</p>
+  </footer><!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Screening Postpartum Blues',
+      subtitle: 'Silakan pilih menu di bawah untuk melanjutkan',
+      card1_title: 'Form Kuisioner',
+      card1_desc: 'Isi kuesioner untuk mengetahui tingkat risiko Anda.',
+      card1_btn: 'Isi Sekarang',
+      card2_title: 'Hasil Kuisioner',
+      card2_desc: 'Cek hasil kuesioner yang telah Anda isi.',
+      card2_btn: 'Lihat Hasil',
+      footer_text: '© 2026 Screening Postpartum | Sistem Deteksi Dini',
+      primary_color: '#5B9BD5',
+      background_color: '#E8F4F8',
+      text_color: '#2D3748',
+      card_color: '#FFFFFF',
+      font_family: 'Poppins'
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update text content
+          document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+          document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+          document.getElementById('card1Title').textContent = config.card1_title || defaultConfig.card1_title;
+          document.getElementById('card1Desc').textContent = config.card1_desc || defaultConfig.card1_desc;
+          document.getElementById('card1Btn').textContent = config.card1_btn || defaultConfig.card1_btn;
+          document.getElementById('card2Title').textContent = config.card2_title || defaultConfig.card2_title;
+          document.getElementById('card2Desc').textContent = config.card2_desc || defaultConfig.card2_desc;
+          document.getElementById('card2Btn').textContent = config.card2_btn || defaultConfig.card2_btn;
+          document.getElementById('footerText').textContent = config.footer_text || defaultConfig.footer_text;
+
+          // Update colors
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const bgColor = config.background_color || defaultConfig.background_color;
+          const textColor = config.text_color || defaultConfig.text_color;
+          const cardColor = config.card_color || defaultConfig.card_color;
+          const fontFamily = config.font_family || defaultConfig.font_family;
+
+          document.documentElement.style.setProperty('--primary-color', primaryColor);
+          document.documentElement.style.setProperty('--bg-gradient-start', bgColor);
+          document.documentElement.style.setProperty('--text-primary', textColor);
+          document.documentElement.style.setProperty('--card-bg', cardColor);
+          document.documentElement.style.setProperty('--font-family', fontFamily);
+
+          document.body.style.background = `linear-gradient(135deg, ${bgColor} 0%, #FFFFFF 100%)`;
+          document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle],
+          ['card1_title', config.card1_title || defaultConfig.card1_title],
+          ['card1_desc', config.card1_desc || defaultConfig.card1_desc],
+          ['card1_btn', config.card1_btn || defaultConfig.card1_btn],
+          ['card2_title', config.card2_title || defaultConfig.card2_title],
+          ['card2_desc', config.card2_desc || defaultConfig.card2_desc],
+          ['card2_btn', config.card2_btn || defaultConfig.card2_btn],
+          ['footer_text', config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    // Navigation functions
+    function navigateToForm() {
+      console.log('Navigating to form questionnaire...');
+      // In production, this would redirect to the questionnaire form
+      // For now, it shows a placeholder action
+      alert('Anda akan dialihkan ke Form Kuesioner');
+      window.location.href = 'form_kuisioner.html'
+    }
+
+    function navigateToResult() {
+      console.log('Navigating to results...');
+      // In production, this would redirect to the results page
+      // For now, it shows a placeholder action
+      alert('Anda akan dialihkan ke Hasil Kuesioner');
+      window.location.href = 'hasil_kuisioner.html'
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d4645cdb50e3aa1',t:'MTc3MjE4MDUyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
