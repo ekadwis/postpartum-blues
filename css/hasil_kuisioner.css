@@ -29,6 +29,27 @@ body {
   justify-content: center;
   padding: 2rem 1rem;
 }
+/* Normal result */
+.result-card.normal {
+  border-left: 6px solid #28a745;
+  background-color: #f8fff9;
+  transition: all 0.4s ease;
+}
+
+/* High risk result */
+.result-card.high-risk {
+  border-left: 6px solid #dc3545;
+  background-color: #fff5f5;
+  animation: pulseRed 1.2s infinite;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Pulse animation */
+@keyframes pulseRed {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
 
 .main-card {
   background: #FFFFFF;
