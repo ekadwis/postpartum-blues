@@ -36,19 +36,45 @@ body {
   transition: all 0.4s ease;
 }
 
-/* High risk result */
+/* HIGH RISK MODE - SUPER WARNING */
 .result-card.high-risk {
-  border-left: 6px solid #dc3545;
-  background-color: #fff5f5;
-  animation: pulseRed 1.2s infinite;
-  box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+  border: 3px solid #b30000;
+  border-left: 10px solid #ff0000;
+  background: linear-gradient(135deg, #ffe5e5, #ffcccc);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+  animation: pulseDanger 1s infinite;
+  transition: all 0.4s ease;
 }
 
-/* Pulse animation */
-@keyframes pulseRed {
+/* Pulse lebih kuat */
+@keyframes pulseDanger {
   0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
+  50% { transform: scale(1.03); }
   100% { transform: scale(1); }
+}
+
+/* Shake sekali saat muncul */
+.shake {
+  animation: shakeEffect 0.5s ease;
+}
+
+@keyframes shakeEffect {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* Badge skor merah besar */
+.high-risk .score-badge {
+  background: #ff0000;
+  color: white;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
 }
 
 .main-card {

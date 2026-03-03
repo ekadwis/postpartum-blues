@@ -263,8 +263,19 @@ resultCard.classList.remove('normal', 'high-risk');
 
 if (skor >= 53) {
   resultCard.classList.add('high-risk');
+  resultCard.classList.add('shake');
+
   document.querySelector('.result-title').innerHTML =
-    '⚠️ Risiko Postpartum Blues Terdeteksi';
+    '🚨 PERINGATAN: RISIKO POSTPARTUM BLUES TINGGI';
+
+  document.querySelector('.result-notes .result-value').textContent =
+    'Anda memiliki risiko tinggi postpartum blues. Sangat disarankan segera berkonsultasi dengan tenaga kesehatan.';
+
+  // hapus shake setelah animasi selesai
+  setTimeout(() => {
+    resultCard.classList.remove('shake');
+  }, 500);
+
 } else {
   resultCard.classList.add('normal');
   document.querySelector('.result-title').innerHTML =
